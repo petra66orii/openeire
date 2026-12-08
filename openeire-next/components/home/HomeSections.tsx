@@ -28,7 +28,7 @@ const buyerPaths: BuyerPath[] = [
     description:
       "Listing photography, ground and aerial property films and measured floor plans, scoped to the property.",
     links: [
-      { href: "/real-estate", label: "Property services & prices" },
+      { href: "/real-estate", label: "Services & prices" },
       { href: "/real-estate/portfolio", label: "Property portfolio" },
     ],
     icon: <FaHome className="h-8 w-8 text-paper" />,
@@ -359,9 +359,9 @@ export function HomeCaseStudySection() {
               One listing, four formats from a single shoot
             </h2>
             <p className="mt-4 leading-relaxed text-gray-300">
-              The brief: present a family home for sale, showing the rooms,
-              the layout and the setting, plus a vertical video for the
-              agent&apos;s social channels.
+              A listing has to show the rooms, the layout and the setting.
+              This shoot covered each one, plus a vertical video presented by
+              the agent handling the sale.
             </p>
             <Link
               href={CRAUGHWELL_CASE_STUDY}

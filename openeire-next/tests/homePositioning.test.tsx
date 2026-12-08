@@ -32,7 +32,7 @@ describe("homepage positioning", () => {
     const card = (title: string) =>
       screen.getByRole("heading", { level: 3, name: title }).closest("article") as HTMLElement;
 
-    expect(hrefOf(/property services/i, card("Property media"))).toBe("/real-estate");
+    expect(hrefOf(/services & prices/i, card("Property media"))).toBe("/real-estate");
     expect(hrefOf(/discuss a shoot/i, card("Commercial filming"))).toBe("/contact");
     expect(hrefOf(/browse clips/i, card("Licence Irish footage"))).toBe("/footage");
     expect(hrefOf(/how licensing works/i, card("Licence Irish footage"))).toBe("/licensing");
