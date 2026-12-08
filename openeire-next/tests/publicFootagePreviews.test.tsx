@@ -50,8 +50,9 @@ afterEach(() => {
 
 describe("public footage and private access entry", () => {
   it("renders a useful empty state on the public page without loading media", () => {
+    vi.spyOn(previews, "getPublicFootagePreviews").mockReturnValue([]);
     render(<FootagePage />);
-    expect(screen.getByRole("link", { name: "Explore Public Previews" }).getAttribute("href"))
+    expect(screen.getByRole("link", { name: "Watch Footage" }).getAttribute("href"))
       .toBe("#public-previews");
     const section = screen.getByRole("region", { name: "Public footage previews" });
     expect(section.id).toBe("public-previews");
@@ -95,7 +96,7 @@ describe("public footage and private access entry", () => {
 
   it("offers a public exit on the anonymous gate and retains the email-code and account options", () => {
     render(<GalleryGateClient />);
-    expect(screen.getByRole("link", { name: "Explore public footage previews" }).getAttribute("href"))
+    expect(screen.getByRole("link", { name: "Back to footage" }).getAttribute("href"))
       .toBe(previews.FOOTAGE_PREVIEWS_PATH);
     expect(screen.getByRole("button", { name: "Request Access Code" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Sign In" }).getAttribute("href")).toContain("/login?");

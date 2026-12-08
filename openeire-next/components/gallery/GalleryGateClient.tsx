@@ -482,7 +482,7 @@ export function GalleryGateClient() {
               href={FOOTAGE_PREVIEWS_PATH}
               className="font-semibold text-accent underline underline-offset-4 hover:text-white"
             >
-              Explore public footage previews
+              Back to footage
             </Link>
             <Link
               href="/"

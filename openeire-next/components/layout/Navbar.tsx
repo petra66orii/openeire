@@ -15,6 +15,7 @@ import { REAL_ESTATE_PORTFOLIO_PATH } from "@/lib/realEstatePresentation";
 
 const primaryNavItems = [
   { href: "/art-prints", label: "Art Prints" },
+  { href: "/footage", label: "Footage" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -244,7 +245,7 @@ export function Navbar() {
               />
             </Link>
 
-            <div className="hidden items-center gap-5 font-medium text-xs uppercase tracking-wide lg:flex xl:gap-8 xl:text-sm">
+            <div className="hidden items-center gap-4 font-medium text-xs uppercase tracking-wide lg:flex xl:gap-7 xl:text-sm">
               <Link
                 href="/art-prints"
                 className="transition-colors hover:text-accent-hover"
@@ -325,6 +326,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   className="transition-colors hover:text-accent-hover"
                   style={
                     isActivePath(pathname, item.href)
@@ -464,7 +466,10 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={closeAllMenus}
-                    className="block text-sm font-semibold uppercase tracking-wide transition-colors hover:text-accent-hover"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`block text-sm font-semibold uppercase tracking-wide transition-colors hover:text-accent-hover ${
+                      isActivePath(pathname, item.href) ? "text-accent" : ""
+                    }`}
                   >
                     {item.label}
                   </Link>

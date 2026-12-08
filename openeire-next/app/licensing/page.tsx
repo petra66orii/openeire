@@ -9,6 +9,7 @@ import {
   TextPanel,
 } from "@/components/marketing/MarketingPage";
 import { PUBLIC_IMAGES } from "@/lib/assets";
+import { GALLERY_ACCESS_PATH } from "@/lib/gallery/publicFootagePreviews";
 import { SITE_NAME, buildAbsoluteUrl } from "@/lib/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
@@ -110,8 +111,8 @@ const protections = [
 
 const heroActions = [
   {
-    href: "/gallery-gate?next=/gallery/digital",
-    label: "Browse Footage & Choose Your Asset",
+    href: "/footage",
+    label: "Browse Footage",
   },
   {
     href: "/contact",
@@ -203,11 +204,11 @@ export default function LicensingPage() {
             <div className="mt-5 max-w-2xl text-sm leading-relaxed text-gray-400">
               Licensing starts with the asset you want to use. From that page,
               you can request a commercial licence with your usage details.
-              Looking for available footage first? Start with{" "}
-              <Link href="/footage" className="text-accent hover:text-white">
-                the footage page
-              </Link>{" "}
-              to find the right asset.
+              To view individual assets and request a licence,{" "}
+              <Link href={GALLERY_ACCESS_PATH} className="text-accent hover:text-white">
+                request full gallery access
+              </Link>
+              .
             </div>
           </div>
         </div>
@@ -280,15 +281,20 @@ export default function LicensingPage() {
       </PageSection>
       <CtaBand
         title="Ready to choose the right asset?"
-        description="Start with the footage library, then open the asset page to share your usage details and get the right scope confirmed."
+        description="Start with public footage samples, or request access to the full gallery to select a specific asset and submit your usage details."
         actions={[
           {
-            href: "/gallery-gate?next=/gallery/digital",
-            label: "Browse Footage & Choose Your Asset",
+            href: "/footage",
+            label: "Browse Footage",
           },
           {
             href: "/contact",
             label: "Contact the Studio",
+            variant: "secondary",
+          },
+          {
+            href: GALLERY_ACCESS_PATH,
+            label: "Request Full Gallery Access",
             variant: "secondary",
           },
           {

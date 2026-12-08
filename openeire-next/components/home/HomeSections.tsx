@@ -41,7 +41,7 @@ const services = [
     title: "4K Stock Footage",
     description:
       "Cinematic aerial stock footage from Ireland and beyond, ready for documentary, brand, editorial, and commercial licensing work.",
-    link: "/gallery-gate?next=/gallery/digital",
+    link: "/footage",
     cta: "Browse Clips",
     icon: <FaVideo className="h-10 w-10 text-paper" />,
   },

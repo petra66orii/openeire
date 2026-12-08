@@ -188,7 +188,7 @@ export default function FootagePage() {
         actions={[
           {
             href: "#public-previews",
-            label: "Explore Public Previews",
+            label: "Watch Footage",
           },
           {
             href: GALLERY_ACCESS_PATH,
