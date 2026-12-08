@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { metadata } from "@/app/page";
 import {
   HomeCaseStudySection,
+  HomeFaqSection,
   HomeHeroSection,
   HomeServicesSection,
   HomeTrustStrip,
@@ -54,6 +55,7 @@ describe("homepage positioning", () => {
         <HomeTrustStrip />
         <HomeServicesSection />
         <HomeCaseStudySection />
+        <HomeFaqSection />
       </>,
     );
     expect(document.body.textContent).not.toMatch(/roof/i);
@@ -61,5 +63,13 @@ describe("homepage positioning", () => {
 
   it("aligns the page title with the new positioning", () => {
     expect(String(metadata.title)).toMatch(/property photography & aerial filming in galway/i);
+  });
+
+  it("answers coverage, turnaround and insurance in the FAQ", () => {
+    render(<HomeFaqSection />);
+    for (const q of [/which areas/i, /how quickly/i, /insured/i, /weather/i, /license existing footage/i]) {
+      expect(screen.getByText(q, { selector: "summary" })).toBeTruthy();
+    }
+    expect(hrefOf(/property media faq/i)).toBe("/real-estate#faqs");
   });
 });

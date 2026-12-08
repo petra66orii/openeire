@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import {
   HomeCaseStudySection,
   HomeCertsSection,
+  HomeFaqSection,
   HomeGoogleReviewsSection,
   HomeHeroSection,
   HomeServicesSection,
@@ -68,6 +69,7 @@ export default function Home() {
       <HomeCaseStudySection />
       <HomeGoogleReviewsSection />
       <HomeCertsSection />
+      <HomeFaqSection />
     </>
   );
 }

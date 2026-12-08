@@ -6,10 +6,15 @@ import {
   FaGoogle,
   FaHome,
   FaImage,
+  FaChevronDown,
   FaStar,
   FaVideo,
 } from "react-icons/fa";
 import { PUBLIC_IMAGES } from "@/lib/assets";
+import {
+  REAL_ESTATE_STANDARD_TURNAROUND_COPY,
+  REAL_ESTATE_TURNAROUND_CONTEXT,
+} from "@/lib/realEstate";
 import { DroneQualificationsSection } from "@/components/trust/DroneQualificationsSection";
 
 type BuyerPath = {
@@ -396,4 +401,76 @@ export function HomeCaseStudySection() {
 
 export function HomeCertsSection() {
   return <DroneQualificationsSection variant="concise" />;
+}
+
+// Answers reuse wording already published on /real-estate, so the homepage
+// makes no new claims. Keep them in sync if those pages change.
+export const homeFaqs = [
+  {
+    question: "Which areas do you cover?",
+    answer:
+      "Galway is our primary service county. We also cover suitable shoots across Mayo, Roscommon, Sligo and Leitrim. Travel beyond 40 kilometres from our base is charged at €0.50 per kilometre.",
+  },
+  {
+    question: "How quickly will I receive the property media?",
+    answer: `${REAL_ESTATE_STANDARD_TURNAROUND_COPY} ${REAL_ESTATE_TURNAROUND_CONTEXT}`,
+  },
+  {
+    question: "Are you qualified and insured to fly commercially?",
+    answer:
+      "Yes. OpenÉire Studios is registered with the Irish Aviation Authority, our pilot holds EASA A1/A3 and A2 certificates, and we carry commercial drone insurance through Coverdrone with public-liability cover of up to €6.5 million per occurrence.",
+  },
+  {
+    question: "What happens if the weather is unsuitable for flying?",
+    answer:
+      "Drone work depends on weather, site conditions and airspace. Where conditions fall outside safe operating limits, we offer one reschedule at no additional cost. Further reschedules may incur a fee.",
+  },
+  {
+    question: "Can I license existing footage instead of booking a shoot?",
+    answer:
+      "Yes. Our Irish aerial clips and images are licensed separately from commissioned work. Browse the footage library or read how licensing works before you buy.",
+  },
+];
+
+export function HomeFaqSection() {
+  return (
+    <section className="bg-dark py-20 lg:py-24" aria-labelledby="home-faq-title">
+      <div className="container mx-auto max-w-4xl px-4 lg:px-8">
+        <h2
+          id="home-faq-title"
+          className="font-serif text-3xl font-bold text-white md:text-4xl"
+        >
+          Common questions
+        </h2>
+        <div className="mt-8 space-y-4">
+          {homeFaqs.map((item) => (
+            <details
+              key={item.question}
+              className="group rounded-2xl border border-white/10 bg-gray-950 p-5"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">
+                {item.question}
+                <FaChevronDown
+                  className="shrink-0 text-brand-500 transition group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-4 leading-relaxed text-gray-300">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-gray-400">
+          More on property shoots in the{" "}
+          <Link href="/real-estate#faqs" className="font-semibold text-white underline underline-offset-4 hover:text-accent">
+            property media FAQ
+          </Link>
+          , or{" "}
+          <Link href="/contact" className="font-semibold text-white underline underline-offset-4 hover:text-accent">
+            ask us directly
+          </Link>
+          .
+        </p>
+      </div>
+    </section>
+  );
 }
