@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import RealEstatePage from "@/app/real-estate/page";
 import { HomeCertsSection } from "@/components/home/HomeSections";
 
-vi.mock("@/components/real-estate/RealEstateEnquiryForm", () => ({
-  RealEstateEnquiryForm: () => <section id="enquire">Enquiry form</section>,
+vi.mock("@/components/real-estate/RealEstateEnquirySection", () => ({
+  RealEstateEnquirySection: () => <section id="enquire">Enquiry form</section>,
 }));
 
 describe("drone qualification trust signals", () => {

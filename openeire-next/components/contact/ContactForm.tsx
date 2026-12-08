@@ -14,6 +14,7 @@ import {
   submitIubendaConsentForm,
 } from "@/lib/iubendaConsent";
 import { useToast } from "@/components/ui/ToastProvider";
+import { ContactQuickLinks } from "@/components/contact/ContactQuickLinks";
 import type { ContactData } from "@/types/publicForms";
 
 const FORM_ID = "contact-form";
@@ -93,6 +94,14 @@ export function ContactForm() {
   return (
     <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="min-w-0 space-y-6 lg:col-span-5">
+        <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-white/10 bg-gray-900 p-6 sm:p-8">
+          <h2 className="mb-1 text-lg font-bold text-white">Call or WhatsApp</h2>
+          <p className="mb-5 text-sm text-gray-400">
+            The fastest way to reach us about a shoot, a roof inspection or a print.
+          </p>
+          <ContactQuickLinks location="contact_page" />
+        </div>
+
         <div className="group flex w-full min-w-0 max-w-full items-start gap-4 overflow-hidden rounded-2xl border border-white/10 bg-gray-900 p-6 transition-colors hover:border-brand-500/30 sm:gap-6 sm:p-8">
           <div className="shrink-0 rounded-full border border-white/10 bg-black p-4 text-brand-500 transition-colors group-hover:bg-brand-500 group-hover:text-black">
             <FaEnvelope className="text-xl" aria-hidden="true" />
@@ -142,8 +151,7 @@ export function ContactForm() {
                 Message Sent
               </h2>
               <p className="mb-8 max-w-md text-gray-400">
-                Thank you for reaching out. A member of our team will get back
-                to you within 24 hours.
+                Thank you for reaching out. We usually reply within a few hours.
               </p>
               <button
                 type="button"

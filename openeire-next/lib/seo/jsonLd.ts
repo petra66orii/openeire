@@ -1,3 +1,5 @@
+import { SITE_PHONE_TEL } from "@/lib/site";
+
 export type StructuredData = Record<string, unknown>;
 
 export const buildOrganizationJsonLd = (input: {
@@ -47,6 +49,7 @@ export const buildOpenEireLocalBusinessJsonLd = (input: {
   logo: input.logo,
   image: input.image,
   email: input.email,
+  telephone: SITE_PHONE_TEL,
   description:
     "Premium aerial photography, fine art prints, property media, commercial licensing, and curated visual assets from Ireland.",
   priceRange: "€259 total to POA",

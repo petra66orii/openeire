@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RealEstateHeroImage } from "@/components/real-estate/RealEstateHeroImage";
-import { RealEstateEnquiryForm } from "@/components/real-estate/RealEstateEnquiryForm";
+import { RealEstateEnquirySection } from "@/components/real-estate/RealEstateEnquirySection";
+import { ContactQuickLinks } from "@/components/contact/ContactQuickLinks";
 import { RealEstateSectionNav } from "@/components/real-estate/RealEstateSectionNav";
 import {
   RealEstateBenefits,
@@ -653,10 +654,11 @@ export default function RealEstatePage() {
               Based in County Galway and covering suitable property listings
               throughout Connacht.
             </p>
+            <ContactQuickLinks location="real_estate_cta" align="center" className="mt-8" />
           </div>
           </section>
 
-          <RealEstateEnquiryForm />
+          <RealEstateEnquirySection />
         </main>
       </div>
     </div>

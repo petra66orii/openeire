@@ -1,5 +1,6 @@
 "use client";
 
+import { ContactQuickLinks } from "@/components/contact/ContactQuickLinks";
 import {
   useEffect,
   useState,
@@ -257,7 +258,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function RealEstateEnquiryForm() {
+export function RealEstateEnquiryForm({ onSwitchToQuick }: { onSwitchToQuick?: () => void } = {}) {
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
@@ -561,6 +562,12 @@ export function RealEstateEnquiryForm() {
           <p className="mt-5 text-gray-400">These details help us quote, schedule and arrive with the right equipment.</p>
           <p className="mt-6 flex gap-3 text-sm text-gray-300"><FaCalendarAlt className="mt-1 text-[#16a34a]" />Dates are requests until confirmed.</p>
           <p className="mt-3 flex gap-3 text-sm text-gray-300"><FaMapMarkerAlt className="mt-1 text-[#16a34a]" />Travel is reviewed internally from the exact location.</p>
+          <ContactQuickLinks location="real_estate_full_enquiry" className="mt-8" />
+          {onSwitchToQuick ? (
+            <button type="button" onClick={onSwitchToQuick} className="mt-6 text-sm font-bold text-accent underline-offset-4 hover:underline">
+              Prefer a quick enquiry instead?
+            </button>
+          ) : null}
         </div>
 
         <form id={FORM_ID} onSubmit={submit} noValidate className="space-y-6 rounded-[2rem] border border-white/10 bg-black p-6 md:p-8">
