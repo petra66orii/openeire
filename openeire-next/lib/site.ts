@@ -6,6 +6,8 @@ export const SITE_ALTERNATE_NAMES = [SITE_NAME_ASCII, "Open\u00c9ire"];
 export const SITE_DESCRIPTION =
   "Premium aerial photography, fine art prints, commercial licensing, and curated visual assets from Ireland.";
 export const SITE_CONTACT_EMAIL = "studio@openeire.ie";
+// International format, digits only, as wa.me expects (089 246 2909).
+export const SITE_WHATSAPP_NUMBER = "353892462909";
 export const DEFAULT_SOCIAL_IMAGE_PATH = PUBLIC_IMAGES.heroPoster;
 export const ORGANIZATION_LOGO_PATH = PUBLIC_IMAGES.organizationLogo;
 
