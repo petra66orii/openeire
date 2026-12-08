@@ -8,6 +8,10 @@ export const SITE_DESCRIPTION =
 export const SITE_CONTACT_EMAIL = "studio@openeire.ie";
 // International format, digits only, as wa.me expects (089 246 2909).
 export const SITE_WHATSAPP_NUMBER = "353892462909";
+export const SITE_PHONE_DISPLAY = "089 246 2909";
+export const SITE_PHONE_TEL = "+353892462909";
+export const SITE_REPLY_TIME_COPY =
+  "We usually reply within a few hours. For a quicker answer, message us on WhatsApp.";
 export const DEFAULT_SOCIAL_IMAGE_PATH = PUBLIC_IMAGES.heroPoster;
 export const ORGANIZATION_LOGO_PATH = PUBLIC_IMAGES.organizationLogo;
 

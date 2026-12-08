@@ -13,6 +13,7 @@ import { RealEstateHeroImage } from "@/components/real-estate/RealEstateHeroImag
 import { PortfolioProject } from "@/components/real-estate/PortfolioProject";
 import { PortfolioPropertyNavigator } from "@/components/real-estate/PortfolioPropertyNavigator";
 import { PortfolioTrackedLink } from "@/components/real-estate/PortfolioTrackedLink";
+import { ContactQuickLinks } from "@/components/contact/ContactQuickLinks";
 import {
   getDemonstratedPortfolioFormats,
   getPublishedPortfolioProjects,
@@ -260,6 +261,7 @@ export default function RealEstatePortfolioPage() {
           >
             Send Property Details
           </PortfolioTrackedLink>
+          <ContactQuickLinks location="portfolio_closing" align="center" className="mt-8" />
         </div>
       </section>
     </div>

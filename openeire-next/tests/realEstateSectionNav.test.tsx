@@ -14,8 +14,8 @@ import {
   RealEstateSectionNav,
 } from "@/components/real-estate/RealEstateSectionNav";
 
-vi.mock("@/components/real-estate/RealEstateEnquiryForm", () => ({
-  RealEstateEnquiryForm: () => (
+vi.mock("@/components/real-estate/RealEstateEnquirySection", () => ({
+  RealEstateEnquirySection: () => (
     <section
       id="enquire"
       className="scroll-mt-[calc(var(--site-header-height,96px)+var(--real-estate-section-nav-height,64px)+1rem)]"
