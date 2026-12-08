@@ -304,7 +304,7 @@ export function HomeServicesSection() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center text-sm font-bold uppercase tracking-wide text-brand-500 transition-colors hover:text-accent focus:outline-none focus-visible:underline"
+                      className="inline-flex items-center text-sm font-bold uppercase tracking-wide text-brand-500 transition-colors hover:text-accent rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                     >
                       {link.label} <span aria-hidden="true" className="ml-2 text-lg">&rarr;</span>
                     </Link>
