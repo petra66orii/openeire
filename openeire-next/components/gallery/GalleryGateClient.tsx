@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { FOOTAGE_PREVIEWS_PATH } from "@/lib/gallery/publicFootagePreviews";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useToast } from "@/components/ui/ToastProvider";
 import { requestGalleryAccess, verifyGalleryAccess } from "@/lib/api/galleryAccess";
@@ -476,12 +477,20 @@ export function GalleryGateClient() {
             </ol>
           </div>
           <div className="mx-auto h-1 w-24 rounded bg-accent opacity-80 md:mx-0" />
-          <Link
-            href="/"
-            className="inline-block text-sm text-brand-100 underline decoration-white/30 transition-all hover:text-white hover:decoration-white"
-          >
-            &larr; Return to Home
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start">
+            <Link
+              href={FOOTAGE_PREVIEWS_PATH}
+              className="font-semibold text-accent underline underline-offset-4 hover:text-white"
+            >
+              Explore public footage previews
+            </Link>
+            <Link
+              href="/"
+              className="text-sm text-brand-100 underline decoration-white/30 transition-all hover:text-white hover:decoration-white"
+            >
+              &larr; Return to Home
+            </Link>
+          </div>
         </div>
 
         <div className="w-full rounded-2xl border border-white/10 bg-white p-6 text-brand-900 shadow-2xl transition-all hover:scale-[1.01] sm:p-8 lg:p-10">

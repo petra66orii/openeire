@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PublicFootagePreviews } from "@/components/gallery/PublicFootagePreviews";
+import { GALLERY_ACCESS_PATH } from "@/lib/gallery/publicFootagePreviews";
 import { JsonLd } from "@/components/JsonLd";
 import {
   CardGrid,
@@ -185,19 +187,19 @@ export default function FootagePage() {
         image={PUBLIC_IMAGES.irelandGallery}
         actions={[
           {
-            href: "/gallery-gate?next=/gallery/digital",
-            label: "Browse Available Footage",
+            href: "#public-previews",
+            label: "Explore Public Previews",
           },
           {
-            href: "/licensing",
-            label: "Review Licensing Options",
+            href: GALLERY_ACCESS_PATH,
+            label: "Request Full Gallery Access",
             variant: "secondary",
           },
         ]}
         note={
           <>
             Need tailored usage for a campaign, documentary, or brand brief?
-            Browse the footage first, then continue to{" "}
+            Explore public previews, learn about{" "}
             <Link href="/licensing" className="text-accent hover:text-white">
               licensing
             </Link>{" "}
@@ -209,6 +211,7 @@ export default function FootagePage() {
           </>
         }
       />
+      <PublicFootagePreviews />
       <PageSection
         title="What footage you can find"
         description="The footage collection focuses on cinematic aerials from Ireland that are location-specific, commercially usable, and designed for real production work — from tourism campaigns to editorial storytelling."
@@ -309,8 +312,8 @@ export default function FootagePage() {
         description="Start with the available footage library, then move into commercial or editorial licensing once the right asset is clear."
         actions={[
           {
-            href: "/gallery-gate?next=/gallery/digital",
-            label: "Browse Footage",
+            href: GALLERY_ACCESS_PATH,
+            label: "Request Full Gallery Access",
           },
           {
             href: "/contact",
