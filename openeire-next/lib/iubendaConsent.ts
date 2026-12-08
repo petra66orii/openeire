@@ -377,3 +377,25 @@ export const submitIubendaConsentForm = (formId: string) => {
     },
   ]);
 };
+
+// Programmatic consent: this payload is independent of the form's lifetime.
+export const submitIubendaConsentSnapshot = (snapshot: {
+  email: string;
+  preferences: Record<string, boolean>;
+  proof: { content: string; form: string };
+}) => {
+  if (!isConsentDatabaseEnabled || typeof window === "undefined") return;
+  bootstrapIubendaConsentDatabase();
+  ensureConsentInstructionQueue().push([
+    "submit",
+    {
+      consent: {
+        subject: { email: snapshot.email },
+        preferences: snapshot.preferences,
+        legal_notices: getLegalNotices(DEFAULT_LEGAL_NOTICE_IDENTIFIERS),
+        proofs: [snapshot.proof],
+      },
+      writeOnLocalStorage: false,
+    },
+  ]);
+};
