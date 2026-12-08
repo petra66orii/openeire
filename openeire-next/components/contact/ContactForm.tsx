@@ -97,7 +97,7 @@ export function ContactForm() {
         <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-white/10 bg-gray-900 p-6 sm:p-8">
           <h2 className="mb-1 text-lg font-bold text-white">Call or WhatsApp</h2>
           <p className="mb-5 text-sm text-gray-400">
-            The fastest way to reach us about a shoot, a roof inspection or a print.
+            The fastest way to reach us about a shoot, a print or another enquiry.
           </p>
           <ContactQuickLinks location="contact_page" />
         </div>

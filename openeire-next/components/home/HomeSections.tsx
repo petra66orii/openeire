@@ -6,44 +6,64 @@ import {
   FaGoogle,
   FaHome,
   FaImage,
+  FaChevronDown,
   FaStar,
   FaVideo,
 } from "react-icons/fa";
 import { PUBLIC_IMAGES } from "@/lib/assets";
+import {
+  REAL_ESTATE_STANDARD_TURNAROUND_COPY,
+  REAL_ESTATE_TURNAROUND_CONTEXT,
+} from "@/lib/realEstate";
 import { DroneQualificationsSection } from "@/components/trust/DroneQualificationsSection";
 
-const services = [
+type BuyerPath = {
+  title: string;
+  audience: string;
+  description: string;
+  links: { href: string; label: string }[];
+  icon: React.ReactNode;
+};
+
+// Business buyers first; the print shop stays visible as its own route.
+const buyerPaths: BuyerPath[] = [
   {
-    title: "Fine Art Prints",
+    title: "Property media",
+    audience: "Estate agents, auctioneers and sellers",
     description:
-      "Museum-quality aerial and landscape prints from Ireland, made for collectors, interiors, and thoughtful gifts.",
-    link: "/art-prints",
-    cta: "Shop Prints",
-    icon: <FaImage className="h-10 w-10 text-paper" />,
+      "Listing photography, ground and aerial property films and measured floor plans, scoped to the property.",
+    links: [
+      { href: "/real-estate", label: "Services & prices" },
+      { href: "/real-estate/portfolio", label: "Property portfolio" },
+    ],
+    icon: <FaHome className="h-8 w-8 text-paper" />,
   },
   {
-    title: "Commercial Licensing",
+    title: "Commercial filming",
+    audience: "Commission a new shoot",
     description:
-      "Rights-managed aerial footage and imagery for brands, agencies, filmmakers, and editorial projects that need a clear usage scope.",
-    link: "/licensing",
-    cta: "Explore Licensing",
-    icon: <FaFileContract className="h-10 w-10 text-paper" />,
+      "Ground and aerial filming in Galway and the west of Ireland, shot to your brief for a business, venue, event or production.",
+    links: [{ href: "/contact", label: "Discuss a shoot" }],
+    icon: <FaVideo className="h-8 w-8 text-paper" />,
   },
   {
-    title: "Property Media",
+    title: "Licence Irish footage",
+    audience: "Use an existing clip or image",
     description:
-      "Real estate photography, combined ground-and-aerial property films, and 3D virtual tours for agents, developers, landlords, and private sellers across Connacht.",
-    link: "/real-estate",
-    cta: "View Real Estate Services",
-    icon: <FaHome className="h-10 w-10 text-paper" />,
+      "Rights-managed aerial footage and images from Ireland for brands, agencies, filmmakers and editorial projects.",
+    links: [
+      { href: "/footage", label: "Browse clips" },
+      { href: "/licensing", label: "How licensing works" },
+    ],
+    icon: <FaFileContract className="h-8 w-8 text-paper" />,
   },
   {
-    title: "4K Stock Footage",
+    title: "Fine art prints",
+    audience: "For homes, offices and gifts",
     description:
-      "Cinematic aerial stock footage from Ireland and beyond, ready for documentary, brand, editorial, and commercial licensing work.",
-    link: "/footage",
-    cta: "Browse Clips",
-    icon: <FaVideo className="h-10 w-10 text-paper" />,
+      "Aerial and landscape prints of Ireland, made to order for collectors, interiors and thoughtful gifts.",
+    links: [{ href: "/art-prints", label: "Shop prints" }],
+    icon: <FaImage className="h-8 w-8 text-paper" />,
   },
 ];
 
@@ -129,38 +149,44 @@ export function HomeHeroSection() {
       <div className="animate-fade-in-up relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6">
         <div className="glass rounded-3xl border border-white/10 bg-black/20 px-5 py-10 shadow-2xl backdrop-blur-md sm:px-6 sm:py-12 md:px-12 md:py-20">
           <span className="mb-6 inline-block rounded-full border border-accent/60 bg-black/40 px-4 py-1 text-xs font-bold tracking-widest text-accent shadow-sm">
-            Est. 2026 {"\u2022"} Ireland
+            Galway {"\u2022"} West of Ireland
           </span>
 
-          <h1 className="mb-6 font-serif text-4xl font-bold leading-tight text-white drop-shadow-md sm:text-5xl md:text-6xl lg:text-7xl">
-            Capturing the World <br />
-            <span className="bg-linear-to-r from-brand-500 via-white to-accent bg-clip-text pb-2 text-transparent drop-shadow-lg filter">
-              From Above
-            </span>
+          <h1 className="mx-auto mb-6 max-w-4xl font-serif text-3xl font-bold leading-tight text-white drop-shadow-md sm:text-5xl md:text-6xl">
+            Property photography and aerial filming across Galway and the
+            west of Ireland
           </h1>
 
           <p className="mx-auto mb-10 max-w-2xl font-sans text-base font-light leading-relaxed text-gray-100 drop-shadow-sm sm:text-lg md:text-xl">
-            Premium fine art prints, commercial licensing, and cinematic aerial
-            footage. <br className="hidden md:block" />
-            Curated from the rugged coasts of Ireland and beyond for collectors,
-            interiors, brands, agencies, and filmmakers.
+            Listing photography, property films and aerial footage, with
+            ground-only coverage when it suits the job.
           </p>
 
           <div className="flex flex-col items-center justify-center gap-4 font-sans sm:flex-row sm:flex-wrap sm:gap-5">
             <Link
-              href="/art-prints"
+              href="/real-estate#enquire"
               className="w-full max-w-xs rounded-full border border-transparent bg-brand-700 px-8 py-4 font-bold text-white shadow-lg shadow-brand-700/40 transition-all hover:scale-105 hover:bg-brand-800 sm:w-auto"
             >
-              Shop Fine Art Prints
+              Request a quote
             </Link>
 
             <Link
-              href="/services"
+              href="/real-estate/portfolio"
               className="w-full max-w-xs rounded-full border border-white/20 bg-black/20 px-8 py-4 font-medium text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/30 sm:w-auto"
             >
-              Explore Services
+              See our work
             </Link>
           </div>
+
+          <p className="mt-8 text-sm text-gray-200">
+            Looking for a print?{" "}
+            <Link
+              href="/art-prints"
+              className="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent"
+            >
+              Shop fine art prints
+            </Link>
+          </p>
         </div>
       </div>
       <div className="pointer-events-none absolute bottom-0 left-0 z-20 h-20 w-full bg-linear-to-t from-dark to-transparent md:h-48" />
@@ -241,51 +267,56 @@ export function HomeGoogleReviewsSection() {
 
 export function HomeServicesSection() {
   return (
-    <section className="bg-dark py-20 lg:py-28">
+    <section className="bg-dark py-20 lg:py-24" aria-labelledby="home-paths-title">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mx-auto mb-16 max-w-2xl pt-10 text-center md:pt-0">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-accent">
-            What We Do
+            What do you need?
           </span>
-          <h2 className="mb-6 mt-3 font-serif text-3xl font-bold text-white md:text-4xl">
-            Fine art prints, property media, commercial licensing, and aerial
-            footage
+          <h2
+            id="home-paths-title"
+            className="mb-5 mt-3 font-serif text-3xl font-bold text-white md:text-4xl"
+          >
+            Choose the route that fits your job
           </h2>
           <p className="font-sans leading-relaxed text-gray-400">
-            Whether you need a statement print for a space, rights-managed
-            visuals for a campaign, real estate media, or drone footage in
-            Ireland, we deliver uncompromising quality.
+            Commissioning a new shoot and licensing an existing clip are
+            different things, so each has its own route.
           </p>
         </div>
 
         <SwipeHint className="md:hidden" />
-        <div className="mobile-snap-row grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 lg:gap-8">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="mobile-snap-card group rounded-2xl border border-gray-700 bg-dark p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+        <div className="mobile-snap-row grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {buyerPaths.map((path) => (
+            <article
+              key={path.title}
+              className="mobile-snap-card flex flex-col rounded-2xl border border-gray-700 bg-dark p-7 shadow-sm"
             >
-              <div className="mb-6 inline-block rounded-2xl bg-brand-500 p-4 transition-colors duration-300 group-hover:bg-accent-hover">
-                <div className="transition-colors duration-300 group-hover:text-white">
-                  {service.icon}
-                </div>
+              <div className="mb-5 inline-flex w-fit rounded-2xl bg-brand-500 p-3">
+                {path.icon}
               </div>
-
-              <h3 className="mb-3 font-serif text-xl font-bold text-white">
-                {service.title}
+              <h3 className="font-serif text-xl font-bold text-white">
+                {path.title}
               </h3>
-
-              <p className="mb-6 text-sm leading-relaxed text-gray-400">
-                {service.description}
+              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-accent">
+                {path.audience}
               </p>
-
-              <Link
-                href={service.link}
-                className="inline-flex items-center text-sm font-bold uppercase tracking-wide text-brand-500 transition-colors hover:text-accent"
-              >
-                {service.cta} <span className="ml-2 text-lg">&rarr;</span>
-              </Link>
-            </div>
+              <p className="mb-6 mt-4 text-sm leading-relaxed text-gray-400">
+                {path.description}
+              </p>
+              <ul className="mt-auto space-y-2">
+                {path.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex items-center text-sm font-bold uppercase tracking-wide text-brand-500 transition-colors hover:text-accent rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    >
+                      {link.label} <span aria-hidden="true" className="ml-2 text-lg">&rarr;</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </div>
@@ -293,6 +324,153 @@ export function HomeServicesSection() {
   );
 }
 
+// Only markers already substantiated elsewhere on the site
+// (DroneQualificationsSection and the Google reviews block).
+const trustMarkers = [
+  "IAA-registered drone operator",
+  "EASA A1/A3 and A2 certified",
+  "Insured with Coverdrone",
+  "5.0 on Google from 6 reviews",
+];
+
+export function HomeTrustStrip() {
+  return (
+    <section aria-label="Credentials" className="border-y border-white/10 bg-black">
+      <ul className="container mx-auto grid grid-cols-2 gap-x-4 gap-y-3 px-4 py-5 text-center text-xs font-semibold uppercase tracking-wider text-gray-300 sm:text-sm md:grid-cols-4 lg:px-8">
+        {trustMarkers.map((marker) => (
+          <li key={marker}>{marker}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const CRAUGHWELL_CASE_STUDY =
+  "/blog/behind-the-shoot-photography-film-and-agent-led-video-in-craughwell";
+
+export function HomeCaseStudySection() {
+  return (
+    <section className="bg-dark pb-20 lg:pb-24" aria-labelledby="home-case-study-title">
+      <div className="container mx-auto px-4 lg:px-8">
+        <article className="grid gap-8 rounded-[2rem] border border-white/10 bg-white/4 p-7 md:grid-cols-[1fr_1fr] md:p-10">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-accent">
+              Case study {"\u00b7"} Craughwell, Co. Galway {"\u00b7"} August 2026
+            </p>
+            <h2
+              id="home-case-study-title"
+              className="mt-3 font-serif text-2xl font-bold leading-tight text-white md:text-3xl"
+            >
+              One listing, four formats from a single shoot
+            </h2>
+            <p className="mt-4 leading-relaxed text-gray-300">
+              A listing has to show the rooms, the layout and the setting.
+              This shoot covered each one, plus a vertical video presented by
+              the agent handling the sale.
+            </p>
+            <Link
+              href={CRAUGHWELL_CASE_STUDY}
+              className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Read the case study
+            </Link>
+          </div>
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400">
+              Delivered
+            </h3>
+            <ul className="mt-4 space-y-3 text-gray-200">
+              {[
+                "Ground and aerial photographs",
+                "A combined ground-and-aerial property film",
+                "An agent-led vertical social video",
+                "A measured 2D floor plan",
+              ].map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
 export function HomeCertsSection() {
   return <DroneQualificationsSection variant="concise" />;
+}
+
+// Answers reuse wording already published on /real-estate, so the homepage
+// makes no new claims. Keep them in sync if those pages change.
+export const homeFaqs = [
+  {
+    question: "Which areas do you cover?",
+    answer:
+      "Galway is our primary service county. We also cover suitable shoots across Mayo, Roscommon, Sligo and Leitrim. Travel beyond 40 kilometres from our base is charged at €0.50 per kilometre.",
+  },
+  {
+    question: "How quickly will I receive the property media?",
+    answer: `${REAL_ESTATE_STANDARD_TURNAROUND_COPY} ${REAL_ESTATE_TURNAROUND_CONTEXT}`,
+  },
+  {
+    question: "Are you qualified and insured to fly commercially?",
+    answer:
+      "Yes. OpenÉire Studios is registered with the Irish Aviation Authority, our pilot holds EASA A1/A3 and A2 certificates, and we carry commercial drone insurance through Coverdrone with public-liability cover of up to €6.5 million per occurrence.",
+  },
+  {
+    question: "What happens if the weather is unsuitable for flying?",
+    answer:
+      "Drone work depends on weather, site conditions and airspace. Where conditions fall outside safe operating limits, we offer one reschedule at no additional cost. Further reschedules may incur a fee.",
+  },
+  {
+    question: "Can I license existing footage instead of booking a shoot?",
+    answer:
+      "Yes. Our Irish aerial clips and images are licensed separately from commissioned work. Browse the footage library or read how licensing works before you buy.",
+  },
+];
+
+export function HomeFaqSection() {
+  return (
+    <section className="bg-dark py-20 lg:py-24" aria-labelledby="home-faq-title">
+      <div className="container mx-auto max-w-4xl px-4 lg:px-8">
+        <h2
+          id="home-faq-title"
+          className="font-serif text-3xl font-bold text-white md:text-4xl"
+        >
+          Common questions
+        </h2>
+        <div className="mt-8 space-y-4">
+          {homeFaqs.map((item) => (
+            <details
+              key={item.question}
+              className="group rounded-2xl border border-white/10 bg-gray-950 p-5"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">
+                {item.question}
+                <FaChevronDown
+                  className="shrink-0 text-brand-500 transition group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-4 leading-relaxed text-gray-300">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-gray-400">
+          More on property shoots in the{" "}
+          <Link href="/real-estate#faqs" className="font-semibold text-white underline underline-offset-4 hover:text-accent">
+            property media FAQ
+          </Link>
+          , or{" "}
+          <Link href="/contact" className="font-semibold text-white underline underline-offset-4 hover:text-accent">
+            ask us directly
+          </Link>
+          .
+        </p>
+      </div>
+    </section>
+  );
 }

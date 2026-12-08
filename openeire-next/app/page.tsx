@@ -1,9 +1,12 @@
 import { JsonLd } from "@/components/JsonLd";
 import {
+  HomeCaseStudySection,
   HomeCertsSection,
+  HomeFaqSection,
   HomeGoogleReviewsSection,
   HomeHeroSection,
   HomeServicesSection,
+  HomeTrustStrip,
 } from "@/components/home/HomeSections";
 import {
   DEFAULT_SOCIAL_IMAGE_PATH,
@@ -24,9 +27,9 @@ import {
 } from "@/lib/seo/jsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "Fine Art Prints & Commercial Licensing in Ireland | OpenÉire Studios",
+  title: "Property Photography & Aerial Filming in Galway | OpenÉire Studios",
   description:
-    "Discover premium fine art prints from Ireland, commercial drone footage licensing, and curated aerial visuals from OpenÉire Studios.",
+    "Listing photography, property films and aerial filming across Galway and the west of Ireland. Commercial shoots, Irish footage licensing and fine art prints.",
   path: "/",
 });
 
@@ -61,9 +64,12 @@ export default function Home() {
         ]}
       />
       <HomeHeroSection />
+      <HomeTrustStrip />
       <HomeServicesSection />
+      <HomeCaseStudySection />
       <HomeGoogleReviewsSection />
       <HomeCertsSection />
+      <HomeFaqSection />
     </>
   );
 }
