@@ -7,6 +7,7 @@ import { BackToTop } from "@/components/BackToTop";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { DiscountDeepLinkCapture } from "@/components/discount/DiscountDeepLinkCapture";
 import { NewsletterSignupModal } from "@/components/newsletter/NewsletterSignupModal";
+import { RealEstateNewsletterModal } from "@/components/newsletter/RealEstateNewsletterModal";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
@@ -19,6 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
           <AnalyticsListener />
           <DiscountDeepLinkCapture />
           <NewsletterSignupModal />
+          <RealEstateNewsletterModal />
           <BackToTop />
           <WhatsAppButton />
         </CartProvider>
