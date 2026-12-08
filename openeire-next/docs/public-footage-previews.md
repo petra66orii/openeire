@@ -1,6 +1,6 @@
 # Public footage previews
 
-The public footage page (`/footage#public-previews`) and private gallery gate link to each other. The full-catalogue access code, login, and entitlement are unchanged. No clips are shown until permitted promotional copies are explicitly added.
+The public footage page (`/footage#public-previews`) and private gallery gate link to each other. The full-catalogue access code, login, and entitlement are unchanged. The first three teasers (Fanore Beach, Lake Pukaki and Glendhu Bay) are eight-second, silent 720p copies made from the existing watermarked proxies, not from the licensed originals. Only authorised promotional copies should be added.
 
 To add a preview in a review branch:
 
